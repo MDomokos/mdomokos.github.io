@@ -1,4 +1,157 @@
----
-layout: home
-# Index page
----
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mdomokos</title>
+<meta name="description" content="Designer first. I solve problems with interfaces you don't have to guess at, in apps that keep your data private and yours.">
+<link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
+<style>
+  /* Each app's colours: w1/w2 for its wash, a for text accents (light, then dark below). */
+  :root {
+    color-scheme: light dark;
+    --bg: #F6F7F4; --fg: #14161A; --muted: #50565F;
+    --brew-1: #2E4636; --brew-2: #D9A65A; --brew-a: #2E4636;
+    --rain-1: #3A7BE0; --rain-2: #F2B200; --rain-a: #2C4EB8;
+    --plane-1: #21306B; --plane-2: #3D8BFF; --plane-a: #21306B;
+    --lilac-1: #7550D4; --lilac-2: #3B2A66; --lilac-a: #5B3BB8;
+    --page: var(--bg); --accent: var(--fg);
+    --name: clamp(2.75rem, min(8.5vw, 8.5vh), 5.25rem); /* capped so "mdomokos" stays inside the left column */
+    --s1: .5rem; --s2: 1rem; --s3: 2rem;
+    --gap-v: clamp(1rem, 4.25vh, 3.5rem); /* vertical rhythm shrinks with the screen height, so a square screen needs no scroll */
+    --wash: 26%; --wash-hi: 42%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B0E13; --fg: #EEF0EC; --muted: #A9B0BA;
+      --wash: 40%; --wash-hi: 58%;
+      --brew-a: #D9A65A; --rain-a: #FFD700; --plane-a: #6FA6F7; --lilac-a: #B9A4F2;
+    }
+  }
+  /* Hovering or focusing an app tints the whole page in its colours. */
+  body:has(.brew :is(a:hover, a:focus-visible))   { --page: color-mix(in oklab, var(--brew-1) 14%, var(--bg));  --accent: var(--brew-a); }
+  body:has(.rain :is(a:hover, a:focus-visible))   { --page: color-mix(in oklab, var(--rain-1) 18%, var(--bg));  --accent: var(--rain-a); }
+  body:has(.plane :is(a:hover, a:focus-visible))  { --page: color-mix(in oklab, var(--plane-1) 16%, var(--bg)); --accent: var(--plane-a); }
+  body:has(.lilac :is(a:hover, a:focus-visible))  { --page: color-mix(in oklab, var(--lilac-1) 16%, var(--bg)); --accent: var(--lilac-a); }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--fg);
+    font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    transition: background-color .35s ease;
+  }
+  /* The card sits in the middle of the screen when there is room to spare. */
+  body { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; }
+  main { width: 100%; max-width: 60rem; margin: 0 auto; padding: var(--gap-v) clamp(1.25rem, 5vw, 3rem); }
+  a { color: inherit; }
+  p, span { text-wrap: pretty; }
+
+  /* Grid: two equal columns with a --s3 gap. Every block sits inside one column. */
+  .avatar { display: block; border-radius: 22%; transition: transform .2s ease; }
+  .avatar img { display: block; width: 3.5rem; height: 3.5rem; } /* same size as the app icons */
+  .avatar:hover { transform: scale(1.05); }
+  .avatar:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  h1 {
+    margin: 0; font-size: var(--name); font-weight: 850;
+    line-height: .9; letter-spacing: -.045em; color: var(--accent);
+    transition: color .35s ease;
+  }
+  h1 a { text-decoration: none; }
+  h1 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .tagline { margin: 0; font-size: clamp(1.1rem, min(2.4vw, 2.2vh), 1.45rem); font-weight: 600; line-height: 1.35; }
+
+  .intro { display: grid; gap: var(--s3); margin: calc(var(--gap-v) * 1.5) 0 var(--gap-v); } /* the name gets the most air */
+  .philosophy h2 {
+    margin: 0; font-size: clamp(1.4rem, min(4vw, 3.6vh), 2.2rem); font-weight: 800;
+    line-height: 1.1; letter-spacing: -.03em;
+  }
+  .philosophy h2 span { display: block; }
+  .philosophy h2 span:last-child { color: var(--accent); transition: color .35s ease; }
+
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+  /* Two columns from 40rem. */
+  @media (min-width: 40rem) {
+    /* Manifesto left, tagline right. On phones the tagline still comes first. */
+    .intro { grid-template-columns: 1fr 1fr; }
+    .philosophy { order: -1; }
+    ul { grid-template-columns: 1fr 1fr; grid-template-areas: "brew rain" "lilac plane"; }
+    .brew { grid-area: brew; } .rain { grid-area: rain; } .plane { grid-area: plane; } .lilac { grid-area: lilac; }
+  }
+  li a {
+    display: flex; gap: var(--s2); align-items: flex-start; height: 100%;
+    padding: clamp(1rem, 2.5vh, 1.5rem); border-radius: 1.5rem; text-decoration: none;
+    /* Wash: the app's main colour, with its second colour glowing from the top right. */
+    background:
+      radial-gradient(120% 120% at 100% 0%, color-mix(in oklab, var(--w2) var(--wash), transparent), transparent 65%),
+      color-mix(in oklab, var(--w1) var(--wash), var(--bg));
+    transition: transform .2s ease, background .35s ease;
+  }
+  li a:hover, li a:focus-visible {
+    transform: translateY(-2px);
+    background:
+      radial-gradient(120% 120% at 100% 0%, color-mix(in oklab, var(--w2) var(--wash-hi), transparent), transparent 65%),
+      color-mix(in oklab, var(--w1) var(--wash-hi), var(--bg));
+  }
+  li a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .brew  { --w1: var(--brew-1);  --w2: var(--brew-2); }
+  .rain  { --w1: var(--rain-1);  --w2: var(--rain-2); }
+  .plane { --w1: var(--plane-1); --w2: var(--plane-2); }
+  .lilac { --w1: var(--lilac-1); --w2: var(--lilac-2); }
+  li img { display: block; width: 3.5rem; height: 3.5rem; flex: none; }
+  li strong { display: block; font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+  li span { display: block; margin-top: var(--s1); color: var(--muted); }
+
+  /* File-over-app note left; avatar and links right as a sign-off, top-aligned with the note. */
+  footer { margin-top: var(--gap-v); display: grid; gap: var(--s3); align-items: start; font-weight: 700; }
+  @media (min-width: 40rem) { footer { grid-template-columns: 1fr 1fr; } }
+  footer p { margin: 0; max-width: 60ch; color: var(--muted); font-weight: 400; }
+  footer div { display: grid; grid-template-columns: auto 1fr; gap: var(--s1) var(--s2); justify-items: start; }
+  footer .avatar { grid-row: span 2; }
+  footer a { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } li a:hover { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1><a href="https://github.com/MDomokos">mdomokos</a></h1>
+</header>
+
+<div class="intro">
+<p class="tagline">Designer first. I solve problems with interfaces you don't have to guess at, in apps that keep your data private and yours.</p>
+<section class="philosophy">
+  <h2><span>Devices wear out.</span> <span>Apps are replaced.</span> <span>Your data should live on.</span></h2>
+</section>
+</div>
+
+<ul>
+  <li class="brew"><a href="https://mdomokos.github.io/brewcv/">
+    <img src="assets/icons/brewcv.svg" alt="">
+    <div><strong>BrewCV</strong><span>Write your career down once. For each job, pick the wordings that fit.</span></div>
+  </a></li>
+  <li class="rain"><a href="https://mdomokos.github.io/maybe-rain/">
+    <img src="assets/icons/maybe-rain.png" alt="">
+    <div><strong>Maybe Rain</strong><span>Will it rain, and when? A week of weather at a glance.</span></div>
+  </a></li>
+  <li class="plane"><a href="https://mdomokos.github.io/plane-text/">
+    <img src="assets/icons/plane-text.png" alt="">
+    <div><strong>Plane Text</strong><span>Turns a photo into plain text you can send over in-flight wifi.</span></div>
+  </a></li>
+  <li class="lilac"><a href="https://lilaccamera.github.io/">
+    <img src="assets/icons/lilac-camera.svg" alt="">
+    <div><strong>Lilac Camera</strong><span>Sony's camera app for the Xperia XZ1 Compact, rebuilt for custom ROMs, with multi-frame processing.</span></div>
+  </a></li>
+</ul>
+
+<footer>
+  <p><a href="https://stephango.com/file-over-app">File over app</a>: what you make is a plain file you can open anywhere. No account, no tracking, and every app is open source, so you can read exactly what it does.</p>
+  <div>
+    <a class="avatar" href="https://github.com/MDomokos"><img src="assets/avatar.svg" alt="mdomokos on GitHub"></a>
+    <a href="https://martondomokos.com">martondomokos.com</a>
+    <a href="https://github.com/MDomokos">GitHub</a>
+  </div>
+</footer>
+</main>
+</body>
+</html>

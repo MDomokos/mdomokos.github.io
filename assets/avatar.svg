@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lime Smile">
+<title>Lime Smile</title>
+<style>
+svg{ --tile:#EDEFEA; --frame:rgba(0,0,0,0.08); --e:#E2E5DE; --e-s:rgba(0,0,0,0.06); --lime:#93AD3E; --limeHi:#A9C050; --limeMid:#7D9634; --limeSh:#66792A; }
+@media (prefers-color-scheme:dark){ svg{ --tile:#0B0E13; --frame:rgba(255,255,255,0.08); --e:#141C29; --e-s:rgba(150,180,225,0.10); --lime:#AFC45A; --limeHi:#C5D877; --limeMid:#93AD3E; --limeSh:#7D9634; } }
+.tile{fill:var(--tile)} .frame{fill:none;stroke:var(--frame);stroke-width:2}
+.e{fill:var(--e);stroke:var(--e-s);stroke-width:1.5}
+.lime{fill:var(--lime)}
+.limeHi{fill:var(--limeHi)}
+.limeMid{fill:var(--limeMid)}
+.limeSh{fill:var(--limeSh)}
+</style>
+<rect class="tile" x="4" y="4" width="504" height="504" rx="112"/>
+<rect class="frame" x="5" y="5" width="502" height="502" rx="111"/>
+<rect class="e" x="64" y="64" width="64" height="64" rx="13"/>
+<rect class="lime" x="144" y="64" width="64" height="64" rx="13"/>
+<rect class="e" x="224" y="64" width="64" height="64" rx="13"/>
+<rect class="limeHi" x="304" y="64" width="64" height="64" rx="13"/>
+<rect class="e" x="384" y="64" width="64" height="64" rx="13"/>
+<rect class="limeMid" x="64" y="144" width="64" height="64" rx="13"/>
+<rect class="e" x="144" y="144" width="64" height="64" rx="13"/>
+<rect class="e" x="224" y="144" width="64" height="64" rx="13"/>
+<rect class="e" x="304" y="144" width="64" height="64" rx="13"/>
+<rect class="limeHi" x="384" y="144" width="64" height="64" rx="13"/>
+<rect class="limeMid" x="64" y="224" width="64" height="64" rx="13"/>
+<rect class="lime" x="144" y="224" width="64" height="64" rx="13"/>
+<rect class="limeHi" x="224" y="224" width="64" height="64" rx="13"/>
+<rect class="limeHi" x="304" y="224" width="64" height="64" rx="13"/>
+<rect class="limeHi" x="384" y="224" width="64" height="64" rx="13"/>
+<rect class="e" x="64" y="304" width="64" height="64" rx="13"/>
+<rect class="limeSh" x="144" y="304" width="64" height="64" rx="13"/>
+<rect class="limeMid" x="224" y="304" width="64" height="64" rx="13"/>
+<rect class="lime" x="304" y="304" width="64" height="64" rx="13"/>
+<rect class="e" x="384" y="304" width="64" height="64" rx="13"/>
+<rect class="e" x="64" y="384" width="64" height="64" rx="13"/>
+<rect class="e" x="144" y="384" width="64" height="64" rx="13"/>
+<rect class="limeSh" x="224" y="384" width="64" height="64" rx="13"/>
+<rect class="e" x="304" y="384" width="64" height="64" rx="13"/>
+<rect class="e" x="384" y="384" width="64" height="64" rx="13"/>
+</svg>
